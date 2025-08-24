@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "16494614963",
+    "project_id": "kipta-88b68",
+    "storage_bucket": "kipta-88b68.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:16494614963:android:9412295d1ac62f822f13c6",
+        "android_client_info": {
+          "package_name": "com.example.kipta"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB4kJUBxi53fP0x2srp9BKfiMKIy9nQKjg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
