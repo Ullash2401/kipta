@@ -10,6 +10,10 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Color for current page highlight
+    const Color selectedColor = Colors.blue;
+    const Color unselectedColor = Colors.grey;
+
     return Scaffold(
       appBar: AppBar(
         title: const Text("Kipta Home"),
@@ -20,37 +24,107 @@ class HomePage extends StatelessWidget {
           )
         ],
       ),
-      body: Center(
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              ElevatedButton(
-                child: const Text("📊 View Graphs & Charts"),
-                onPressed: () => Navigator.push(
-                    context, MaterialPageRoute(builder: (_) => const GraphsPage())),
-              ),
-              const SizedBox(height: 10),
-              ElevatedButton(
-                child: const Text("🤖 Chat with AI (Coming Soon)"),
-                onPressed: () => Navigator.push(
-                    context, MaterialPageRoute(builder: (_) => const AiChatPage())),
-              ),
-              const SizedBox(height: 10),
-              ElevatedButton(
-                child: const Text("💰 Connect bKash/Nagad"),
-                onPressed: () => Navigator.push(context,
-                    MaterialPageRoute(builder: (_) => const WalletConnectPage())),
-              ),
-              const SizedBox(height: 10),
-              ElevatedButton(
-                child: const Text("⚙️ Settings"),
-                onPressed: () => Navigator.push(
-                    context, MaterialPageRoute(builder: (_) => const SettingsPage())),
-              ),
-            ],
-          ),
+      body: const Center(
+        child: Text(
+          "Welcome to Kipta!",
+          style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
         ),
+      ),
+      bottomNavigationBar: Row(
+        children: [
+          // Home button - highlighted
+          Expanded(
+            child: Container(
+              color: selectedColor,
+              height: 60,
+              child: const Center(
+                child: Text(
+                  "🏠 Home",
+                  style: TextStyle(
+                      color: Colors.white, fontWeight: FontWeight.bold),
+                ),
+              ),
+            ),
+          ),
+          // Graphs button
+          Expanded(
+            child: InkWell(
+              onTap: () {
+                Navigator.push(context,
+                    MaterialPageRoute(builder: (_) => const GraphsPage()));
+              },
+              child: Container(
+                color: unselectedColor,
+                height: 60,
+                child: const Center(
+                  child: Text(
+                    "📊 Graphs",
+                    style: TextStyle(color: Colors.white),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          // AI Chat button
+          Expanded(
+            child: InkWell(
+              onTap: () {
+                Navigator.push(context,
+                    MaterialPageRoute(builder: (_) => const AiChatPage()));
+              },
+              child: Container(
+                color: unselectedColor,
+                height: 60,
+                child: const Center(
+                  child: Text(
+                    "🤖 AI Chat",
+                    style: TextStyle(color: Colors.white),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          // Wallet button
+          Expanded(
+            child: InkWell(
+              onTap: () {
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) => const WalletConnectPage()));
+              },
+              child: Container(
+                color: unselectedColor,
+                height: 60,
+                child: const Center(
+                  child: Text(
+                    "💰 Wallet",
+                    style: TextStyle(color: Colors.white),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          // Settings button
+          Expanded(
+            child: InkWell(
+              onTap: () {
+                Navigator.push(context,
+                    MaterialPageRoute(builder: (_) => const SettingsPage()));
+              },
+              child: Container(
+                color: unselectedColor,
+                height: 60,
+                child: const Center(
+                  child: Text(
+                    "⚙️ Settings",
+                    style: TextStyle(color: Colors.white),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
